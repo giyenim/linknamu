@@ -1,16 +1,20 @@
+import LinkIcon, { type LinkIconName } from "@/components/LinkIcon";
+
 type LinkCardProps = {
   title: string;
   url: string;
+  icon: LinkIconName;
 };
 
-export default function LinkCard({ title, url }: LinkCardProps) {
+export default function LinkCard({ title, url, icon }: LinkCardProps) {
   return (
     <a
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex min-h-14 w-full items-center justify-center rounded-xl border border-zinc-300 px-4 py-3 font-medium transition-colors hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 dark:border-zinc-700 dark:hover:bg-zinc-800"
+      className="glass grid min-h-15 w-full grid-cols-[1.5rem_1fr_1.5rem] items-center gap-3 rounded-2xl px-5 py-3 text-center font-semibold tracking-tight transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-foreground"
     >
+      <LinkIcon name={icon} />
       {title}
     </a>
   );

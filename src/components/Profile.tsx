@@ -9,16 +9,18 @@ type ProfileProps = {
 export default function Profile({ name, bio, image }: ProfileProps) {
   return (
     <header className="flex flex-col items-center text-center">
-      <Image
-        src={image}
-        alt={`${name} 프로필 사진`}
-        width={176}
-        height={176}
-        loading="eager"
-        className="size-44 rounded-full object-cover"
-      />
-      <h1 className="mt-6 text-2xl font-bold">{name}</h1>
-      <p className="mt-2 text-zinc-600 dark:text-zinc-400">{bio}</p>
+      <div className="photo-frame relative size-36 rounded-full">
+        <Image
+          src={image}
+          alt={`${name} 프로필 사진`}
+          width={144}
+          height={144}
+          loading="eager"
+          className="size-full rounded-full object-cover"
+        />
+      </div>
+      <h1 className="mt-7 text-[1.75rem] leading-tight font-bold tracking-tight">{name}</h1>
+      <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">{bio}</p>
     </header>
   );
 }
