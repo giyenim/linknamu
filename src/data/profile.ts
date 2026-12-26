@@ -8,16 +8,31 @@ export const profile = {
   image: "https://placehold.co/352x352/orange/white/png",
 };
 
-export const links: { title: string; url: string; icon: LinkIconName }[] = [
+export type LinkItem = {
+  // 클릭 수를 저장하는 키. 바꾸면 집계가 0부터 다시 시작된다.
+  id: string;
+  title: string;
+  url: string;
+  icon: LinkIconName;
+};
+
+export const links: LinkItem[] = [
   {
+    id: "instagram",
     title: "Instagram",
     url: "https://www.instagram.com/gyeyeoong/",
     icon: "instagram",
   },
   {
+    id: "blog",
     title: "Blog",
     url: "https://blog.naver.com/munsangfree",
     icon: "naverBlog",
   },
-  { title: "Github", url: "https://github.com/giyenim", icon: "github" },
+  {
+    id: "github",
+    title: "Github",
+    url: "https://github.com/giyenim",
+    icon: "github",
+  },
 ];
